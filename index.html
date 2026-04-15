@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIPS - Advance Laboratory IPS</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #f59e0b;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --card: rgba(255,255,255,0.92);
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%, #fff7ed 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .navbar {
+      width: min(1200px, 92%);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      width: min(1200px, 92%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+      padding: 70px 0 50px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.08;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 12px 22px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      background: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+      border-radius: 32px;
+      box-shadow: 0 25px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: rgba(255,255,255,0.95);
+      padding: 18px;
+      border-radius: 20px;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+      max-width: 240px;
+    }
+
+    .floating-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .floating-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stats {
+      width: min(1200px, 92%);
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .stat-box h3 {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section {
+      width: min(1200px, 92%);
+      margin: auto;
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 38px;
+      font-size: 17px;
+    }
+
+    .features-grid,
+    .gallery-grid,
+    .testimonial-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+      font-size: 22px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .gallery-section {
+      background: var(--dark);
+      color: white;
+      border-radius: 36px;
+      padding: 60px 24px;
+    }
+
+    .gallery-section .section-title,
+    .gallery-section .section-subtitle {
+      color: white;
+    }
+
+    .gallery-section .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 34px;
+    }
+
+    .gallery-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card .content {
+      padding: 18px;
+    }
+
+    .gallery-card h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .gallery-card p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: white;
+      border-radius: 34px;
+      padding: 40px;
+      box-shadow: 0 18px 32px rgba(37, 99, 235, 0.2);
+    }
+
+    .highlight h3 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .highlight p {
+      color: rgba(255,255,255,0.92);
+    }
+
+    .highlight-boxes {
+      display: grid;
+      gap: 16px;
+    }
+
+    .highlight-item {
+      background: rgba(255,255,255,0.16);
+      padding: 22px;
+      border-radius: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .highlight-item h4 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .testimonial-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 14px 26px rgba(245, 158, 11, 0.12);
+    }
+
+    .stars {
+      color: var(--secondary);
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-card p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .testimonial-card strong {
+      color: var(--dark);
+    }
+
+    .cta {
+      text-align: center;
+      background: white;
+      border-radius: 34px;
+      padding: 50px 24px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .cta h3 {
+      font-size: clamp(30px, 4vw, 46px);
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .cta p {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    footer {
+      margin-top: 60px;
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    footer p {
+      color: #cbd5e1;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .highlight {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image img {
+        height: 420px;
+      }
+
+      .floating-card {
+        position: static;
+        margin-top: 16px;
+        max-width: 100%;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div class="brand-text">
+          <h1>ALIPS</h1>
+          <p>Advance Laboratory IPS</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#interaktif">Interaktif</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="badge">Laboratorium IPS berbasis website untuk siswa</div>
+      <h2>Belajar IPS lebih seru, visual, dan interaktif bersama <span>ALIPS</span></h2>
+      <p>
+        ALIPS adalah <strong>Advance Laboratory IPS</strong>, sebuah laboratorium digital berbasis website yang dirancang untuk membantu siswa memahami materi IPS dengan cara yang lebih menarik, modern, dan mudah dipahami.
+      </p>
+      <div class="hero-buttons">
+        <a href="#fitur" class="btn btn-primary">Jelajahi Fitur</a>
+        <a href="#testimoni" class="btn btn-secondary">Lihat Testimoni</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Siswa belajar dengan teknologi digital" />
+      <div class="floating-card">
+        <h3>Pembelajaran Lebih Hidup</h3>
+        <p>Visual menarik, materi interaktif, dan ruang belajar yang membuat siswa lebih semangat belajar IPS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">
+      <h3>5+</h3>
+      <p>Fitur Pembelajaran Interaktif</p>
+    </div>
+    <div class="stat-box">
+      <h3>3D</h3>
+      <p>Visualisasi Model Belajar</p>
+    </div>
+    <div class="stat-box">
+      <h3>IPS</h3>
+      <p>Belajar Lebih Menarik</p>
+    </div>
+  </section>
+
+  <section class="section" id="fitur">
+    <h2 class="section-title">Fitur Unggulan ALIPS</h2>
+    <p class="section-subtitle">
+      Website ini dirancang khusus untuk siswa agar pembelajaran IPS terasa lebih dekat, visual, interaktif, dan menyenangkan.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Ruang Baca Siswa</h3>
+        <p>Kumpulan materi IPS, artikel ringan, infografik, dan bahan literasi yang membantu siswa belajar dengan cara yang lebih seru.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👩‍🏫</div>
+        <h3>Ruang Guru</h3>
+        <p>Area khusus untuk guru berisi perangkat ajar, referensi pembelajaran, dan ide aktivitas kelas yang siap digunakan.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Peta Interaktif</h3>
+        <p>Menjelajahi wilayah, budaya, kondisi geografis, dan fenomena sosial lewat peta interaktif yang mudah dipahami siswa.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧊</div>
+        <h3>Miniatur 3D Model</h3>
+        <p>Visualisasi objek atau lingkungan sosial dalam model 3D agar konsep IPS terasa lebih nyata dan menarik.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Testimoni</h3>
+        <p>Cerita dan pengalaman dari siswa maupun guru yang merasakan manfaat pembelajaran digital di ALIPS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeri">
+    <div class="gallery-section">
+      <h2 class="section-title">Galeri Pembelajaran Digital</h2>
+      <p class="section-subtitle">
+        Gambar yang relevan membantu siswa memahami materi IPS dengan lebih kontekstual, visual, dan menyenangkan.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Siswa belajar literasi digital" />
+          <div class="content">
+            <h3>Literasi IPS Digital</h3>
+            <p>Mendukung siswa membaca materi, artikel, dan infografik secara mandiri dan menyenangkan.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&w=1200&q=80" alt="Peta dan eksplorasi wilayah" />
+          <div class="content">
+            <h3>Eksplorasi Peta dan Wilayah</h3>
+            <p>Visual peta membantu siswa memahami letak geografis, persebaran wilayah, dan keragaman sosial budaya.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Pembelajaran interaktif digital" />
+          <div class="content">
+            <h3>Pembelajaran Interaktif</h3>
+            <p>Suasana belajar digital yang membuat siswa lebih aktif mengeksplorasi materi IPS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interaktif">
+    <div class="highlight">
+      <div>
+        <h3>Peta interaktif dan miniatur 3D membuat pelajaran terasa lebih nyata</h3>
+        <p>
+          Siswa tidak hanya membaca materi, tetapi juga menjelajah, mengamati, dan memahami hubungan antara ruang, manusia, serta kehidupan sosial melalui pengalaman belajar yang lebih imersif.
+        </p>
+      </div>
+      <div class="highlight-boxes">
+        <div class="highlight-item">
+          <h4>Peta Interaktif</h4>
+          <p>Membantu siswa memahami persebaran wilayah, aktivitas ekonomi, kondisi geografis, dan keberagaman budaya secara visual.</p>
+        </div>
+        <div class="highlight-item">
+          <h4>Miniatur 3D Model</h4>
+          <p>Menampilkan bentuk visual objek pembelajaran agar konsep IPS lebih mudah dibayangkan dan diingat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimoni">
+    <h2 class="section-title">Apa Kata Mereka Tentang ALIPS?</h2>
+    <p class="section-subtitle">
+      Pengalaman belajar yang baik terlihat dari cerita siswa dan guru yang menggunakan ALIPS dalam proses pembelajaran.
+    </p>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Belajar IPS jadi tidak membosankan. Peta interaktifnya membantu aku lebih mudah memahami materi wilayah dan sosial budaya.”</p>
+        <strong>Nadya, Siswa Kelas VIII</strong>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Bagian miniatur 3D membuat materi terasa hidup. Aku jadi lebih tertarik membuka materi dan belajar sendiri.”</p>
+        <strong>Raka, Siswa Kelas IX</strong>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Ruang Guru sangat membantu untuk mencari inspirasi pembelajaran yang kreatif, rapi, dan relevan dengan kebutuhan siswa.”</p>
+        <strong>Ibu Sinta, Guru IPS</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <h3>Siap menjadikan pembelajaran IPS lebih hidup dan interaktif?</h3>
+      <p>
+        ALIPS hadir sebagai laboratorium IPS berbasis website yang memadukan literasi, eksplorasi peta, visual 3D, dan pengalaman belajar digital yang menyenangkan bagi siswa.
+      </p>
+      <a href="#" class="btn btn-primary">Mulai Jelajahi ALIPS</a>
+    </div>
+  </section>
+
+  <footer>
+    <h3>ALIPS</h3>
+    <p>Advance Laboratory IPS • Website pembelajaran IPS yang menarik, modern, dan interaktif untuk siswa.</p>
+  </footer>
+</body>
+</html>
